@@ -29,6 +29,10 @@ let posts = [
         id: uuidv4(),
         username: "bidurlamichhane",
         content: "Need more focus in life"
+    }{
+        id: uuidv4(),
+        username: "sushant",
+        content: "I love riding bike"
     }
 ]
 
