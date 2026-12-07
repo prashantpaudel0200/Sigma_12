@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
-//To run this code, make sure to start mongodb in terminal.
+//To run this code, make sure to start mongodb in terminal.   :)))
 main()
     .then((result)=>{
         console.log("Connection Established");
     })
     .catch((err)=>{
-        console.log("Connection failed");
+        console.error("Connection failed:", err);
     })
 
 async function main() {
@@ -90,10 +90,10 @@ const user3 = new User({
 });
 
 user3.save()
-.then((res)=>{
-    console.log("Inserted");
+.then((savedUser)=>{
+    console.log("User saved successfully:", savedUser);
 })
 .catch((err)=>{
-    console.log("Fail to insert");
+    console.error("Failed to save user:", err);
 })
 
