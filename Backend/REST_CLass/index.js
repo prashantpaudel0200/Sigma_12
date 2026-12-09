@@ -15,12 +15,13 @@ app.use(express.urlencoded({ extended: true })); //PARSE URL ENCODED DATA
 app.use(express.json());//PARSE JSON DATA
 app.use(methodOverride("_method"));
 
-app.use(
-    session({
-        secret: "mysupersecretcode", 
-        resave: false,
-        saveUninitialized: true
-    }));
+
+const sessionOptions = {
+    secret: "mysupersecretcode", 
+    resave: false,
+    saveUninitialized: true,
+};
+app.use(session(sessionOptions));
 
 app.get("/test", (req, res)=>{
     res.send("Test is successfull");
