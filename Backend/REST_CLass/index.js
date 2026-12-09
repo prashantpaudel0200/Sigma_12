@@ -4,6 +4,7 @@ const port = 8080;
 const path = require("path");
 const  {v4 : uuidv4} = require("uuid");
 const methodOverride = require("method-override");
+const session = require("express-session");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -13,6 +14,25 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true })); //PARSE URL ENCODED DATA
 app.use(express.json());//PARSE JSON DATA
 app.use(methodOverride("_method"));
+
+app.use(
+    session({
+        secret: "mysupersecretcode", 
+        resave: false,
+        saveUninitialized: true
+    }));
+
+app.get("/test", (req, res)=>{
+    res.send("Test is successfull");
+});
+app.get("/reqcount",(req, res) =>{
+    if(req.session.count){
+        req.session.count++;
+    } else{
+        req.session.count = 1;
+    }
+    res.send(`You send a request ${req.session.count} times`);
+});
 
 let posts = [
     {
@@ -29,7 +49,8 @@ let posts = [
         id: uuidv4(),
         username: "bidurlamichhane",
         content: "Need more focus in life"
-    }{
+    },
+    {
         id: uuidv4(),
         username: "sushant",
         content: "I love riding bike"
