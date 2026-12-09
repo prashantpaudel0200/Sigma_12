@@ -5,10 +5,10 @@ const path = require("path");
 const  {v4 : uuidv4} = require("uuid");
 const methodOverride = require("method-override");
 const session = require("express-session");
+const flash = require("connect-flash");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
-
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.urlencoded({ extended: true })); //PARSE URL ENCODED DATA
@@ -23,15 +23,17 @@ const sessionOptions = {
 };
 
 app.use(session(sessionOptions));
+app.use(flash());
 
 app.get("/register", (req, res)=>{
     let { name="anonymous" } = req.query;
     req.session.name = name;
+    req.flash("success", "user registered successfully!");
     res.redirect("/hello");
 })
 
 app.get("/hello", (req, res)=>{
-    res.send(`Hello, ${req.session.name}`);
+    res.render("page.ejs", {name: req.session.name, msg: req.flash("success")});
 });
 
 
