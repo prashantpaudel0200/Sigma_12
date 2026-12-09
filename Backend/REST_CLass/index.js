@@ -21,19 +21,43 @@ const sessionOptions = {
     resave: false,
     saveUninitialized: true,
 };
+
 app.use(session(sessionOptions));
 
-app.get("/test", (req, res)=>{
-    res.send("Test is successfull");
+app.get("/register", (req, res)=>{
+    let { name="anonymous" } = req.query;
+    req.session.name = name;
+    res.send(name);
+})
+
+app.get("/hello", (req, res)=>{
+    res.send(`Hello, ${req.session.name}`);
 });
-app.get("/reqcount",(req, res) =>{
-    if(req.session.count){
-        req.session.count++;
-    } else{
-        req.session.count = 1;
-    }
-    res.send(`You send a request ${req.session.count} times`);
-});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// app.get("/test", (req, res)=>{
+//     res.send("Test is successfull");
+// });
+// app.get("/reqcount",(req, res) =>{
+//     if(req.session.count){
+//         req.session.count++;
+//     } else{
+//         req.session.count = 1;
+//     }
+//     res.send(`You send a request ${req.session.count} times`);
+// });
 
 let posts = [
     {
