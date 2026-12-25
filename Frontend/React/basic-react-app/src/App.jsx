@@ -1,14 +1,11 @@
 import "./App.css";
-import Title from "./Title";"./Title";
+import ProductTab from "./ProductTab";
+
 function App() {
   return (
     <>
-      <p>Hello I am a paragraph under div</p>
-      <Title/>
-      <button>Click me</button>
-      <Title/>
+      <ProductTab/>
       </>
   )
 }
-
 export default App ;

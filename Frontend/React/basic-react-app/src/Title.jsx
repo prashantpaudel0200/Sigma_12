@@ -1,5 +1,11 @@
 function Title(){
-  return <h1>I am a Title</h1>;
+    let name = "Prashant";
+  return (
+  <>
+  <h1>I am a Title</h1>
+  <p>Hi, I'm {name.toUpperCase()}</p>
+  </>
+  );
 }
 
 export default Title;
