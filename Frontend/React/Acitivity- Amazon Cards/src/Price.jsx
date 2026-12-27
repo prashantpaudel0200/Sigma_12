@@ -7,7 +7,8 @@ export default function Price({oldPrice, newPrice}){
     }
     let styles = {
         backgroundColor: "#e0c367",
-        height: "30px",
+        height: "35.5px",
+        width: "200px",
         borderBottomLeftRadius: "14px",
         borderBottomRightRadius: "14px",
     }
