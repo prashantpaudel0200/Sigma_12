@@ -7,8 +7,9 @@ export default function Button(){
     )
 }
 
-function printHello(){
+function printHello(event){
     console.log("Hello World");
+    console.log(event);
 }
 function printhover(){
     console.log("Hover GARYO HAII");
