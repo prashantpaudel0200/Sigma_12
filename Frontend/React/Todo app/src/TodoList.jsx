@@ -92,7 +92,6 @@ export default function TodoList() {
                             <span className="task-text" 
                             style={todo.isDone? {textDecoration: "line-through"} : {} }
                             >{todo.task}</span>
-                            &nbsp;  &nbsp;  &nbsp; 
                             <i className="fa-solid fa-circle-minus" style={styles} onClick={()=>deleteTodo(todo.id)}></i>
                             <i className="fa-solid fa-u" style={styles} onClick={()=>uppcaseOne(todo.id)}></i>
                             <i class="fa-regular fa-square-check" style={styles} onClick={()=> isCompleted(todo.id)}></i>
