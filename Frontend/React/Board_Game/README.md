@@ -1,5 +1,5 @@
-![Before Game Begain] (src/assets/image.png)
-![During Game] (src/assets/duringGame.png)
+![Before Game Begain](src/assets/image.png)
+![During Game](src/assets/duringGame.png)
 
 # React + Vite
 
