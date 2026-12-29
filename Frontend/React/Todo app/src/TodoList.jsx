@@ -8,13 +8,28 @@ export default function TodoList() {
 
     let addNewTask = () => {
         if (newTodo.trim() === "") return; // Prevents empty tasks
-        setTodos([...todos, { task: newTodo, id: uuidv4() }]);
+        setTodos((prevsTodos)=>{
+            return [...prevsTodos, { task: newTodo, id: uuidv4() }]
+        });
         setNewTodo("");
     };
 
     let updateTodoValue = (event) => {
         setNewTodo(event.target.value);
     };
+    let styles = {
+     "color": "rgb(244, 7, 7)",
+    };
+
+    let deleteTodo = (id)=>{
+        setTodos(todos.filter((todo) => todo.id != id));
+    }
+    let uppercase = () =>{
+        setTodos((prevsTodo)=> prevsTodo.map((todo)=>{
+            return { ...todo, task: todo.task.toUpperCase()}
+        })
+    );
+}
 
     return (
         <div className="todo-wrapper">
@@ -43,9 +58,13 @@ export default function TodoList() {
                     {todos.map((todo) => (
                         <li className="todo-item" key={todo.id}>
                             <span className="task-text">{todo.task}</span>
+                            &nbsp;  &nbsp;  &nbsp; 
+                            <i className="fa-solid fa-circle-minus" style={styles} onClick={()=>deleteTodo(todo.id)}></i>
                         </li>
                     ))}
                 </ul>
+                <br></br>
+                <button className="add-btn" onClick={uppercase}>Uppercase All</button>
             </div>
         </div>
     );
