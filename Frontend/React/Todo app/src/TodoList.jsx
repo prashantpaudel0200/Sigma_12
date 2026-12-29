@@ -3,13 +3,13 @@ import { v4 as uuidv4 } from 'uuid';
 import './TodoList.css'; // Make sure to import your CSS file
 
 export default function TodoList() {
-    let [todos, setTodos] = useState([{ task: "Drink Water", id: uuidv4() }]);
+    let [todos, setTodos] = useState([{ task: "Drink Water", id: uuidv4(), isDone: false }]);
     let [newTodo, setNewTodo] = useState("");
 
     let addNewTask = () => {
         if (newTodo.trim() === "") return; // Prevents empty tasks
         setTodos((prevsTodos)=>{
-            return [...prevsTodos, { task: newTodo, id: uuidv4() }]
+            return [...prevsTodos, { task: newTodo, id: uuidv4(), isDone: false }]
         });
         setNewTodo("");
     };
@@ -24,11 +24,16 @@ export default function TodoList() {
     let deleteTodo = (id)=>{
         setTodos(todos.filter((todo) => todo.id != id));
     }
-    let uppercaseAll = () =>{
+    let markAllDone = () =>{
         setTodos((prevsTodo)=> prevsTodo.map((todo)=>{
-            return { ...todo, task: todo.task.toUpperCase()}
+            return { ...todo, isDone: true}
         })
     )};
+    let markAllNotDone = ()=>{
+       setTodos((prevsTodo)=> prevsTodo.map((todo)=>{
+            return { ...todo, isDone: false}
+        })
+    )}
     let uppcaseOne = (id) => {
         setTodos(
             (prevsTodo)=>{
@@ -45,7 +50,19 @@ export default function TodoList() {
             }
         )
     };
-
+    let isCompleted = (id) =>{
+        setTodos( (prevs)=>{
+            return prevs.map((todo)=>{
+                if(todo.id == id){
+                    return{
+                        ...todo,
+                        isDone: true,
+                    }
+                 } else{
+                        return todo;
+                    }
+            })})
+    }
     return (
         <div className="todo-wrapper">
             <div className="todo-card">
@@ -72,15 +89,22 @@ export default function TodoList() {
                 <ul className="todo-list">
                     {todos.map((todo) => (
                         <li className="todo-item" key={todo.id}>
-                            <span className="task-text">{todo.task}</span>
+                            <span className="task-text" 
+                            style={todo.isDone? {textDecoration: "line-through"} : {} }
+                            >{todo.task}</span>
                             &nbsp;  &nbsp;  &nbsp; 
                             <i className="fa-solid fa-circle-minus" style={styles} onClick={()=>deleteTodo(todo.id)}></i>
                             <i className="fa-solid fa-u" style={styles} onClick={()=>uppcaseOne(todo.id)}></i>
+                            <i class="fa-regular fa-square-check" style={styles} onClick={()=> isCompleted(todo.id)}></i>
                         </li>
                     ))}
                 </ul>
                 <br></br>
-                <button className="add-btn" onClick={uppercaseAll}>Uppercase All</button>
+                <div className="btnss">
+                    <button className="add-btn" onClick={markAllNotDone}>Mark All Remaning</button>
+                     <button className="add-btn" onClick={markAllDone}>Mark All Done</button>
+                </div>
+                
             </div>
         </div>
     );
