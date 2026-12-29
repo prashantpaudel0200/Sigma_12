@@ -24,12 +24,27 @@ export default function TodoList() {
     let deleteTodo = (id)=>{
         setTodos(todos.filter((todo) => todo.id != id));
     }
-    let uppercase = () =>{
+    let uppercaseAll = () =>{
         setTodos((prevsTodo)=> prevsTodo.map((todo)=>{
             return { ...todo, task: todo.task.toUpperCase()}
         })
-    );
-}
+    )};
+    let uppcaseOne = (id) => {
+        setTodos(
+            (prevsTodo)=>{
+               return prevsTodo.map((todo)=>{
+                    if(todo.id == id){
+                        return {
+                            ...todo,
+                            task: todo.task.toUpperCase(),
+                        }
+                    } else{
+                        return todo;
+                    }
+                })
+            }
+        )
+    };
 
     return (
         <div className="todo-wrapper">
@@ -60,11 +75,12 @@ export default function TodoList() {
                             <span className="task-text">{todo.task}</span>
                             &nbsp;  &nbsp;  &nbsp; 
                             <i className="fa-solid fa-circle-minus" style={styles} onClick={()=>deleteTodo(todo.id)}></i>
+                            <i className="fa-solid fa-u" style={styles} onClick={()=>uppcaseOne(todo.id)}></i>
                         </li>
                     ))}
                 </ul>
                 <br></br>
-                <button className="add-btn" onClick={uppercase}>Uppercase All</button>
+                <button className="add-btn" onClick={uppercaseAll}>Uppercase All</button>
             </div>
         </div>
     );
