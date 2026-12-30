@@ -1,3 +1,3 @@
 export default function TicketNum({num}){
-    return (<span>{num}</span>);
+    return (<span className="ticket-number">{num}</span>);
 }

@@ -12,12 +12,11 @@ export default function Lottery({n=3, winningSum=15}){
     };
 
     return(
-        <div>
+        <main className="lottery">
             <h1>Lottery Game</h1>
             <Ticket ticket={ticket} />
-            <br></br><br></br>
-            <button onClick={buyTicket}>Buy New Ticket</button>
-            <h3> {isWinning && "Congratulations You won the lottery!"} </h3>
-        </div>
+            <button className="buy-ticket" onClick={buyTicket}>Buy New Ticket</button>
+            <h3 className="win-message"> {isWinning && "Congratulations You won the lottery!"} </h3>
+        </main>
     )
 }
