@@ -1,11 +1,11 @@
 import './App.css'
-import GenerateTicket from './GenerateTicket'
+import Lottery from './Lottery'
 function App() {
   
 
   return (
     <>
-     <GenerateTicket/>
+     <Lottery n={3} winningSum={15} />
     </>
   )
 }
