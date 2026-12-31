@@ -12,13 +12,22 @@ export default function Form(){
         
         setFormData((currData)=>{
             currData[fieldname] = fieldValue;
-            return {...currData};
+            return {...currData,
+                [fieldname]: fieldValue
+            };
         });
 
-    }
-    let printData = (event)=>{
-        console.log(event.target.value);
-    }
+    };
+
+    let handleSubmit = (event)=>{
+        event.preventDefault();
+        console.log(formData);
+        setFormData({
+            fullName: "",
+            username: "",
+        });
+    };
+    
 
     // let [fullName, setFullName] = useState("");
     // let [username, setUsername] = useState("");
@@ -33,7 +42,7 @@ export default function Form(){
 
     return (
         <div>
-             <form>
+             <form onSubmit={handleSubmit}>
                 <label htmlFor="fullname">Full Name:</label><br></br><br></br>
                 <input 
                     placeholder="Enter your full name" 
@@ -53,7 +62,7 @@ export default function Form(){
                     id="username"
                     name="username"
                     ></input>
-                <button onClick={printData}>Submit</button>
+                <button>Submit</button>
             </form>
         </div>
     )
