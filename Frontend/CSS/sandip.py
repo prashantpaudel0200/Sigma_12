@@ -1,4 +1,4 @@
-import pygame
+cdimport pygame
 import random
 import sys
 
