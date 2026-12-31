@@ -1,38 +1,49 @@
 import { useState } from "react"
 export default function CommentsForm() {
 
-    let [formData, setData] = useState({
+    let init = {
         username: "",
         message: "",
         rating: 5,
-    });
+    };
+
+    let [formData, setData] = useState(init);
+
+
+    let handleInputChange = (event)=>{
+        let fieldname = event.target.name;
+        let fieldValue = event.target.value;  
+        setData((currData)=>{
+            currData[fieldname] = fieldValue;
+            return {...currData,
+                [fieldname]: fieldValue
+            };
+        });
+    };
+        let handleSubmit = (event)=>{
+        event.preventDefault();
+        console.log(formData);
+        setData(init);
+    };
+
 
 
     return (
         <div>
             <h3>Give some comments</h3>
-            <form>
-                <input type="text" name="username" placeholder="Enter your name" value={formData.username}/><br></br><br></br>
-                <textarea name="message" value={formData.message}></textarea>
-
-                <fieldset>
-                    <legend>Give a rating:</legend>
-
-                    <div>
-                        <input type="radio" name="rating" value="1" />
-                        <label for="rating-1">1</label>
-                    </div>
-
-                    <div>
-                        <input type="radio" name="rating" value="2" />
-                        <label for="rating-2">2</label>
-                    </div>
-
-                    <div>
-                        <input type="radio" name="rating" value="3" />
-                        <label for="rating-3">3</label>
-                    </div>
-                </fieldset>
+            <form onSubmit={handleSubmit}>
+                <label htmlFor="username">Username: </label>
+                <input
+                 type="text" 
+                 name="username" 
+                 placeholder="Enter your name" 
+                 value={formData.username}
+                 onChange={handleInputChange}
+                 /><br></br><br></br>
+                <label htmlFor="message">Type your message here: </label>
+                <textarea placeholder="your opinion matters" onChange={handleInputChange} name="message" value={formData.message}></textarea><br></br><br></br>
+                <label htmlFor="rating">Rating  </label>
+                <input type="number" max={5} min={1} onChange={handleInputChange} value={formData.rating} name="rating"/><br></br><br></br>
                 <button>Add Comment!</button>
             </form>
         </div>
